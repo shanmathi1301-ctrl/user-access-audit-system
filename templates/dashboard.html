@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h2">Dashboard</h1><p class="text-muted mb-0">Overview of account access and login activity.</p></div><span class="badge text-bg-primary">{{ current_role|title }} account</span></div>
+<div class="row g-3 mb-4">
+{% for label,value in [('Users',stats.users),('Active Accounts',stats.active),('Successful Logins',stats.logins),('Failed Attempts',stats.failed)] %}
+<div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body"><div class="text-muted">{{ label }}</div><div class="display-6 fw-semibold">{{ value }}</div></div></div></div>
+{% endfor %}
+</div>
+<div class="card shadow-sm"><div class="card-header bg-white fw-semibold">Recent login activity</div><div class="table-responsive"><table class="table table-hover mb-0">
+<thead><tr><th>Username</th><th>Status</th><th>IP Address</th><th>Date & Time</th></tr></thead><tbody>
+{% for row in recent %}<tr><td>{{ row.username }}</td><td>{% if row.success %}<span class="badge text-bg-success">Success</span>{% else %}<span class="badge text-bg-danger">Failed</span>{% endif %}</td><td>{{ row.ip_address }}</td><td>{{ row.attempted_at }}</td></tr>
+{% else %}<tr><td colspan="4" class="text-center text-muted py-4">No login activity recorded yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

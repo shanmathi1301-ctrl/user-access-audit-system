@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Login Activity{% endblock %}
+{% block content %}<h1 class="h2 mb-3">{{ heading }}</h1>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover mb-0">
+<thead><tr><th>Username</th><th>Result</th><th>IP Address</th><th>User Agent</th><th>Attempted At</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.username }}</td><td>{% if row.success %}<span class="badge text-bg-success">Success</span>{% else %}<span class="badge text-bg-danger">Failed</span>{% endif %}</td><td>{{ row.ip_address }}</td><td class="ua">{{ row.user_agent }}</td><td>{{ row.attempted_at }}</td></tr>
+{% else %}<tr><td colspan="5" class="text-center text-muted py-4">No records found.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

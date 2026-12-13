@@ -1,0 +1,9 @@
+body { background: #f5f7fb; min-height: 100vh; }
+.navbar-brand { font-weight: 700; letter-spacing: .3px; }
+.auth-card { max-width: 440px; margin-top: 3rem; }
+.card { border: 0; border-radius: 12px; }
+.stat-card { min-height: 120px; }
+.table { vertical-align: middle; }
+.table th { white-space: nowrap; font-size: .9rem; }
+.ua { max-width: 260px; overflow-wrap: anywhere; font-size: .85rem; }
+footer { margin-top: 3rem; }
